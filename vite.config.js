@@ -1,40 +1,17 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
+import path from 'node:path';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    react(),
-    ViteImageOptimizer({
-      png: {
-        quality: 50,
-      },
-    }),
-  ],
-  esbuild: {
-    loader: "jsx",
-    include: /src\/.*\.js$/,
-    exclude: [],
+  devtools: {
+    // Remove this `apply` property to enable devtools for build as well
+    apply: 'serve',
   },
-  optimizeDeps: {
-    esbuildOptions: {
-      loader: {
-        ".js": "jsx",
-      },
+  plugins: [react()],
+  resolve: {
+    alias: {
+      '@': path.resolve(import.meta.dirname, './src'),
     },
-  },
-  server: {
-    port: 3000,
-    host: true,
-    open: true,
-    strictPort: false,
-  },
-  build: {
-    outDir: "build",
-    sourcemap: true,
-    assetsDir: "assets",
-    target: "es2015",
-    chunkSizeWarningLimit: 500,
   },
 });

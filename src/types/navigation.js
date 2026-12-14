@@ -1,0 +1,14 @@
+export const REMOTE_ACTIONS = {
+  UP: 'UP',
+  DOWN: 'DOWN',
+  LEFT: 'LEFT',
+  RIGHT: 'RIGHT',
+  SELECT: 'SELECT',
+  BACK: 'BACK',
+  HOME: 'HOME',
+  PLAY_PAUSE: 'PLAY_PAUSE',
+  PLAY: 'PLAY',
+  PAUSE: 'PAUSE',
+  FAST_FORWARD: 'FAST_FORWARD',
+  REWIND: 'REWIND',
+};

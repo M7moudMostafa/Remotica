@@ -1,63 +1,75 @@
-# Remotica 🎬📺
+# React + TypeScript + Vite
 
-A high-performance, TV-optimized media browsing experience built with **React 19** and **Vite**. **Remotica** features a sophisticated spatial navigation system designed specifically for Smart TVs and set-top boxes, providing a seamless "Lean-back" experience.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## ✨ Core Features
+Currently, two official plugins are available:
 
-- 🎮 **Spatial Navigation**: Fully optimized for D-pad/Remote control (Arrow keys) via Norigin Spatial Navigation.
-- 🎞️ **IMDb Integration**: Real-time media discovery using the IMDb API with advanced sorting (Popularity, User Ratings).
-- 📺 **TV Layout**: Fixed-focus UI with horizontal rails and high-contrast visuals optimized for large displays.
-- 🌍 **i18n Ready**: Multi-language support infrastructure integrated using `i18next`.
-- ⚡ **Ultra Fast**: Powered by Vite and React 19 for instantaneous transitions and minimal overhead.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 🛠 Tech Stack
+## React Compiler
 
-- **Frontend**: [React 19](https://reactjs.org/), [Styled Components](https://styled-components.com/)
-- **Navigation**: [@noriginmedia/norigin-spatial-navigation](https://github.com/noriginmedia/norigin-spatial-navigation)
-- **State Management**: [Jotai](https://jotai.org/)
-- **API Client**: [Axios](https://axios-http.com/) with centralized interceptors and error handling
-- **Internationalization**: [i18next](https://www.i18next.com/)
-- **Build Tool**: [Vite 7](https://vitejs.dev/)
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## 📂 Project Structure
+## Expanding the ESLint configuration
 
-```text
-src/
-├── api/             # Axios instance, interceptors, and endpoint wrappers
-├── components/      # Atomic UI components and feature-based modules
-│   ├── Content/     # Scrollable media rails
-│   ├── Header/      # Navigation and branding
-│   └── Home/        # Main landing orchestration
-├── config/          # i18n and global configurations
-└── utils/           # Shared helpers and menu definitions
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
 ```
 
-## 🚀 Getting Started
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-### Prerequisites
-- Node.js (v18+)
-- npm or yarn
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone git@github.com:M7moudMostafa/Remotica.git
-   cd Remotica
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Set up environment variables:
-   Create a `.env` file in the root:
-   ```env
-   VITE_API_URL=https://api.imdbapi.dev
-   ```
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-## 📜 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
+```
